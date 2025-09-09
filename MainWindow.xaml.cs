@@ -30,7 +30,7 @@ namespace WpfApp
                       options: new CoreWebView2EnvironmentOptions("-disable-web-security --user-data-dir=D:/ChromeDevSession"));
                 await webview2.EnsureCoreWebView2Async(env);
 
-
+                // vsaichatwin  build index.html path
                 string indexPath = System.IO.Path.Combine(
                     Environment.CurrentDirectory,
                     @"..\..\..\mychatdemo\build\index.html"
@@ -38,7 +38,9 @@ namespace WpfApp
 
                 string model = "deepseek-coder-v2:latest";
                 string apiKey = "sk-NiivuyKUTkIIRZoxZQDkMTH2ZNaXcatf0Oy8EtlGcy6g5WSK";
-                string baseUrl = "http://14.22.84.72:7000";
+
+                //using your own server address
+                string baseUrl = "*******";
 
                 webview2.CoreWebView2.Navigate(new Uri(indexPath).AbsolutePath);
 
@@ -46,7 +48,7 @@ namespace WpfApp
                 {
                     if (!e.IsSuccess)
                     {
-                        MessageBox.Show($"����ʧ��: {e.WebErrorStatus}");
+                        MessageBox.Show($"{e.WebErrorStatus}");
                         return;
                     }
 
@@ -67,7 +69,7 @@ namespace WpfApp
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"WebView2��ʼ��ʧ��: {ex.Message}");
+                MessageBox.Show($"WebView2: {ex.Message}");
             }
         }
 
@@ -80,7 +82,7 @@ namespace WpfApp
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"WebView2ִ�нű�ʧ��: {ex.Message}");
+                MessageBox.Show($"WebView2: {ex.Message}");
             }
 
         }
